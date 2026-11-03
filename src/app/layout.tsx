@@ -21,6 +21,11 @@ const firaCode = Fira_Code({
 
 const siteUrl = "https://www.agavelab.com.br";
 
+const siteName = "Ágave Lab";
+
+const siteDescription =
+  "A Ágave Lab é um estúdio brasileiro de desenvolvimento web. Criamos sites profissionais, landing pages de alta conversão, plataformas e sistemas sob medida para empresas de todo o Brasil.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
@@ -29,10 +34,9 @@ export const metadata: Metadata = {
     template: "%s | Ágave Lab",
   },
 
-  description:
-    "A Ágave Lab é um estúdio brasileiro de desenvolvimento web. Criamos sites profissionais, landing pages de alta conversão, plataformas e sistemas sob medida para empresas de todo o Brasil.",
+  description: siteDescription,
 
-  applicationName: "Ágave Lab",
+  applicationName: siteName,
 
   keywords: [
     "Ágave Lab",
@@ -66,7 +70,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     url: siteUrl,
-    siteName: "Ágave Lab",
+    siteName,
     title: "Ágave Lab | Desenvolvimento Web & Experiências Digitais",
     description:
       "Transformamos ideias em experiências digitais. Sites, landing pages e sistemas modernos para marcas que querem crescer.",
@@ -76,6 +80,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "Ágave Lab — Estúdio de Desenvolvimento Web",
+        type: "image/png",
       },
     ],
   },
@@ -130,7 +135,7 @@ const organizationSchema = {
     telephone: "+55-77-98131-5730",
     contactType: "sales",
     areaServed: "BR",
-    availableLanguage: "Portuguese",
+    availableLanguage: "pt-BR",
   },
   sameAs: [
     "https://www.instagram.com/agavelab.dev/",
