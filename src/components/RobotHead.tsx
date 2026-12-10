@@ -351,7 +351,9 @@ export default function RobotHead() {
                       startCrossfade();
                     }
                   }}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                  // 1px menor que a capa em cada borda: o vídeo nunca fica "maior" que a
+                  // capa, então o Chrome mantém a capa como LCP (sem diferença visual).
+                  className="pointer-events-none absolute left-px top-px h-[calc(100%-2px)] w-[calc(100%-2px)] object-cover"
                   style={{
                     opacity: activeVideo === index ? 1 : 0,
                     zIndex: activeVideo === index ? 2 : 1,

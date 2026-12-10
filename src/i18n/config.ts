@@ -28,54 +28,22 @@ export const ogLocale: Record<Locale, string> = {
 };
 
 /** Países de língua portuguesa. */
-const portugueseCountries = new Set([
+export const portugueseCountriesList = [
   "BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL", "MO",
-]);
+] as const;
 
 /** Países de língua espanhola. */
-const spanishCountries = new Set([
+export const spanishCountriesList = [
   "ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU", "BO", "DO",
   "HN", "PY", "SV", "NI", "CR", "PA", "UY", "PR", "GQ",
-]);
+] as const;
 
 /** Países de língua francesa. */
-const frenchCountries = new Set([
+export const frenchCountriesList = [
   "FR", "BE", "LU", "MC", "SN", "CI", "CM", "ML", "BF", "NE", "TG", "BJ",
   "GA", "CG", "CD", "MG", "HT", "GN", "TD", "CF", "BI", "DJ", "KM", "SC",
   "MA", "DZ", "TN", "NC", "PF", "RE", "GP", "MQ", "GF",
-]);
+] as const;
 
 /** Países de língua alemã (Suíça: alemão é a língua majoritária). */
-const germanCountries = new Set(["DE", "AT", "CH", "LI"]);
-
-/** Idioma a partir do código ISO do país (ex.: "BR", "AR", "US"). */
-export function localeFromCountry(country: string | null | undefined): Locale | null {
-  if (!country) return null;
-  const code = country.toUpperCase();
-  if (portugueseCountries.has(code)) return "pt";
-  if (spanishCountries.has(code)) return "es";
-  if (frenchCountries.has(code)) return "fr";
-  if (germanCountries.has(code)) return "de";
-  return "en";
-}
-
-/** Idioma a partir do cabeçalho Accept-Language do navegador. */
-export function localeFromAcceptLanguage(header: string | null | undefined): Locale | null {
-  if (!header) return null;
-
-  const preferred = header
-    .split(",")
-    .map((part) => {
-      const [tag, ...params] = part.trim().split(";");
-      const q = params.find((p) => p.trim().startsWith("q="));
-      return { tag: tag.toLowerCase(), q: q ? Number(q.trim().slice(2)) || 0 : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-
-  for (const { tag } of preferred) {
-    const base = tag.split("-")[0];
-    if (hasLocale(base)) return base;
-  }
-
-  return null;
-}
+export const germanCountriesList = ["DE", "AT", "CH", "LI"] as const;
