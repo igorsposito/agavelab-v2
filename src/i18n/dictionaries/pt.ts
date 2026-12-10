@@ -1,8 +1,8 @@
 const pt = {
   meta: {
-    title: "Ágave Lab | Desenvolvimento de Sites e Landing Pages",
+    title: "Criação de Sites e Landing Pages em Next.js | Ágave Lab",
     description:
-      "A Ágave Lab é um estúdio brasileiro de desenvolvimento web. Criamos sites profissionais, landing pages de alta conversão, plataformas e sistemas sob medida para empresas de todo o Brasil.",
+      "Criação de sites, landing pages e sistemas web rápidos em Next.js. Estúdio em Vitória da Conquista-BA com atendimento em todo o Brasil. Fale conosco.",
     keywords: [
       "Ágave Lab",
       "Agave Lab Brasil",
@@ -75,7 +75,7 @@ const pt = {
       "fazem diferença.",
     ],
     description:
-      "Transformamos ideias em experiências digitais extraordinárias. Sites, plataformas e soluções desenvolvidas para destacar sua marca e impulsionar seus resultados.",
+      "Criação de sites, landing pages e sistemas web que destacam sua marca e impulsionam seus resultados. Estúdio em Vitória da Conquista-BA, atendendo todo o Brasil.",
     cta: "Iniciar um projeto",
     secondary: "Conhecer projetos",
     scrollAria: "Rolar para conhecer a Ágave Lab",
@@ -246,6 +246,7 @@ const pt = {
       "Otimização de Velocidade",
     ],
     rights: "© 2026 Ágave Lab. Todos os direitos reservados.",
+    location: "Vitória da Conquista – BA · Atendimento em todo o Brasil e no exterior",
     whatsappAria: "Falar no WhatsApp",
   },
 

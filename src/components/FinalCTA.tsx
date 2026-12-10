@@ -191,13 +191,13 @@ export default function FinalCTA() {
             }}
             className="text-[clamp(3rem,7.4vw,8.5rem)] font-semibold leading-[1.03] tracking-[-0.085em]"
           >
-            {t.titleLine1}
+            {t.titleLine1}{" "}
             <span className="block">
               {t.titleLine2}
-            </span>
+            </span>{" "}
             <span className="block text-[#00e5f0]">
               {t.titleLine3}
-            </span>
+            </span>{" "}
             <span className="block">
               {t.titleLine4}
             </span>

@@ -4,7 +4,7 @@ const de: Dictionary = {
   meta: {
     title: "Ágave Lab | Entwicklung von Websites und Landing Pages",
     description:
-      "Ágave Lab ist ein brasilianisches Webentwicklungsstudio. Wir entwickeln professionelle Websites, konversionsstarke Landing Pages, Plattformen und maßgeschneiderte Systeme für Unternehmen weltweit.",
+      "Brasilianisches Webentwicklungsstudio. Professionelle Websites, Landingpages und maßgeschneiderte Systeme mit Next.js für Unternehmen weltweit.",
     keywords: [
       "Ágave Lab",
       "Agave Lab",
@@ -248,6 +248,7 @@ const de: Dictionary = {
       "Geschwindigkeitsoptimierung",
     ],
     rights: "© 2026 Ágave Lab. Alle Rechte vorbehalten.",
+    location: "Vitória da Conquista – BA, Brasilien · Kunden weltweit",
     whatsappAria: "Auf WhatsApp schreiben",
   },
 

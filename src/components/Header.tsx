@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
+import { useSectionHref } from "@/i18n/useSectionHref";
 
 const sections = [
   { key: "home", href: "#inicio", icon: House },
@@ -32,6 +33,7 @@ const spring = { type: "spring" as const, stiffness: 260, damping: 28 };
 
 export default function Header() {
   const { dict } = useI18n();
+  const { isHome, sectionHref } = useSectionHref();
   const t = dict.header;
   const links = sections.map((section) => ({ ...section, label: t.nav[section.key] }));
   const whatsapp = whatsappLink(dict.whatsapp.project);
@@ -93,7 +95,7 @@ export default function Header() {
             transition={{ duration: 0.4 }}
           >
             <div className="agave-transform-shell">
-              <a href="#inicio" className="agave-transform-logo" aria-label={t.homeAria}>
+              <a href={sectionHref("#inicio")} className="agave-transform-logo" aria-label={t.homeAria}>
                 <Image src="/logo-agave.png" alt="Ágave Lab" width={165} height={65} priority />
               </a>
 
@@ -101,8 +103,8 @@ export default function Header() {
                 {links.map((link) => (
                   <a
                     key={link.href}
-                    href={link.href}
-                    className={activeSection === link.href ? "is-active" : ""}
+                    href={sectionHref(link.href)}
+                    className={isHome && activeSection === link.href ? "is-active" : ""}
                   >
                     {link.label}
                   </a>
@@ -146,7 +148,7 @@ export default function Header() {
               onMouseLeave={() => setSidebarExpanded(false)}
             >
               <div className="agave-sidebar-top">
-                <a href="#inicio" aria-label={t.homeAria}>
+                <a href={sectionHref("#inicio")} aria-label={t.homeAria}>
                   <span className="agave-sidebar-mark">a.</span>
                 </a>
                 <button
@@ -164,11 +166,11 @@ export default function Header() {
               <nav aria-label={t.sideNav}>
                 {links.map((link) => {
                   const Icon = link.icon;
-                  const active = activeSection === link.href;
+                  const active = isHome && activeSection === link.href;
                   return (
                     <a
                       key={link.href}
-                      href={link.href}
+                      href={sectionHref(link.href)}
                       className={`agave-sidebar-link ${active ? "is-active" : ""}`}
                       title={sidebarExpanded ? undefined : link.label}
                     >
@@ -221,7 +223,7 @@ export default function Header() {
       <header className="site-header agave-mobile-header">
         <div className="header-shell">
           <a
-            href="#inicio"
+            href={sectionHref("#inicio")}
             className="header-brand"
             aria-label={t.homeAria}
             onClick={() => setMenuOpen(false)}
@@ -260,7 +262,7 @@ export default function Header() {
             transition={{ duration: 0.25 }}
           >
             {links.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+              <a key={link.href} href={sectionHref(link.href)} onClick={() => setMenuOpen(false)}>
                 {link.label}
               </a>
             ))}

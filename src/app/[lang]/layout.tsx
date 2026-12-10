@@ -7,7 +7,6 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 
 import {
-  defaultLocale,
   hasLocale,
   htmlLang,
   locales,
@@ -15,6 +14,9 @@ import {
 } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { I18nProvider } from "@/i18n/I18nProvider";
+import JsonLd from "@/components/seo/JsonLd";
+import { organizationGraph } from "@/lib/seo";
+import Tracking from "@/components/seo/Tracking";
 
 const lexend = Lexend({
   subsets: ["latin"],
@@ -58,15 +60,14 @@ export async function generateMetadata({
 
     applicationName: siteName,
 
-    keywords: meta.keywords,
-
     alternates: {
       canonical: `/${lang}`,
       languages: {
         ...Object.fromEntries(
           locales.map((locale) => [htmlLang[locale], `/${locale}`])
         ),
-        "x-default": `/${defaultLocale}`,
+        // "/" redireciona pelo país (pessoas) e serve o português (robôs).
+        "x-default": "/",
       },
     },
 
@@ -132,36 +133,6 @@ export const viewport: Viewport = {
   themeColor: "#050B14",
 };
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${siteUrl}/#organization`,
-  name: "Ágave Lab",
-  alternateName: "Agave Lab Brasil",
-  url: siteUrl,
-  logo: `${siteUrl}/logo-agave.png`,
-  image: `${siteUrl}/og-image.jpg`,
-  description:
-    "Estúdio brasileiro especializado em desenvolvimento de sites, landing pages e sistemas web sob medida, com atendimento remoto para todo o Brasil.",
-  telephone: "+55-77-98131-5730",
-  areaServed: {
-    "@type": "Country",
-    name: "Brasil",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+55-77-98131-5730",
-    contactType: "sales",
-    areaServed: "BR",
-    availableLanguage: "pt-BR",
-  },
-  sameAs: [
-    "https://www.instagram.com/agavelab.dev/",
-    "https://www.linkedin.com/company/agavelab",
-    "https://github.com/igorsposito/",
-  ],
-};
-
 export default async function RootLayout({
   children,
   params,
@@ -177,21 +148,14 @@ export default async function RootLayout({
       className={`${lexend.variable} ${firaCode.variable}`}
     >
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema).replace(
-              /</g,
-              "\\u003c"
-            ),
-          }}
-        />
+        <JsonLd data={organizationGraph()} />
 
         <I18nProvider locale={lang} dict={dict}>
           {children}
         </I18nProvider>
 
         <Analytics />
+        <Tracking />
         <SpeedInsights />
       </body>
     </html>

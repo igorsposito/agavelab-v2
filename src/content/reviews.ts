@@ -1,0 +1,43 @@
+/** Avaliações reais do Google Business Profile (texto original dos clientes). */
+export const reviews = [
+  {
+    id: 1,
+    name: "Natália Coutinho",
+    initials: "NC",
+    rating: 5,
+    date: "october2026",
+    isoDate: "2026-10",
+    text: "Trabalho impecável, empresa confiável, atendimento nota 10.",
+    color: "#245B70",
+  },
+  {
+    id: 2,
+    name: "Tiago Ferraz",
+    initials: "TF",
+    rating: 5,
+    date: "september2026",
+    isoDate: "2026-09",
+    text: "Excelente empresa! Trabalho de muita qualidade, atendimento profissional e sempre utilizando tecnologias rápidas e modernas. Recomendo muito para quem busca desenvolvimento de sites com eficiência e inovação!",
+    color: "#385A77",
+  },
+  {
+    id: 3,
+    name: "Matheus Felipe",
+    initials: "MF",
+    rating: 5,
+    date: "september2026",
+    isoDate: "2026-09",
+    text: "Performance impecável",
+    color: "#51418C",
+  },
+  {
+    id: 4,
+    name: "Brenda Almeida Miranda",
+    initials: "BA",
+    rating: 5,
+    date: "september2026",
+    isoDate: "2026-09",
+    text: "Empresa nota 1000 👏🏻👏🏻",
+    color: "#77516D",
+  },
+] as const;

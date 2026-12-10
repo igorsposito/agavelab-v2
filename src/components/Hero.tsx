@@ -202,11 +202,11 @@ export default function Hero() {
           >
             <span className="block">
               {t.titleLine1}
-            </span>
+            </span>{" "}
 
             <span className="block">
               {t.titleLine2}
-            </span>
+            </span>{" "}
 
             <TypingText phrases={t.typing} />
           </h1>

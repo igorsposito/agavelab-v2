@@ -126,7 +126,7 @@ export default function Process() {
           className="mb-16 max-w-[850px] lg:mb-24"
         >
           <h2 className="text-[clamp(2.5rem,5vw,5.3rem)] font-semibold leading-[1.08] tracking-[-0.075em]">
-            {t.titleLine1}
+            {t.titleLine1}{" "}
             <span className="block text-[#00e5f0]">
               {t.titleLine2}
             </span>

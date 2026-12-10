@@ -616,7 +616,7 @@ const cursorGlow = useMotionTemplate`
                 <div className="mb-7 grid items-center gap-6 lg:mb-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
                   <motion.div {...reveal(0.08)} className="min-w-0">
                     <h2 className="max-w-[650px] text-[clamp(2rem,3vw,3.6rem)] font-semibold leading-[1.12] tracking-[-0.065em]">
-                      {t.titleLine1}
+                      {t.titleLine1}{" "}
                       <span className="block text-[#00e5f0]">
                         {t.titleLine2}
                       </span>

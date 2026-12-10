@@ -20,6 +20,7 @@ import {
   PenLine,
 } from "lucide-react";
 
+import { reviews } from "@/content/reviews";
 import { format, useI18n } from "@/i18n/I18nProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -30,44 +31,6 @@ const GOOGLE_MAPS_URL =
 const GOOGLE_REVIEW_URL =
   "https://g.page/r/CdSZAdnpXAvXEAI/review";
 
-const reviews = [
-  {
-    id: 1,
-    name: "Natália Coutinho",
-    initials: "NC",
-    rating: 5,
-    date: "october2026",
-    text: "Trabalho impecável, empresa confiável, atendimento nota 10.",
-    color: "#245B70",
-  },
-  {
-    id: 2,
-    name: "Tiago Ferraz",
-    initials: "TF",
-    rating: 5,
-    date: "september2026",
-    text: "Excelente empresa! Trabalho de muita qualidade, atendimento profissional e sempre utilizando tecnologias rápidas e modernas. Recomendo muito para quem busca desenvolvimento de sites com eficiência e inovação!",
-    color: "#385A77",
-  },
-  {
-    id: 3,
-    name: "Matheus Felipe",
-    initials: "MF",
-    rating: 5,
-    date: "september2026",
-    text: "Performance impecável",
-    color: "#51418C",
-  },
-  {
-    id: 4,
-    name: "Brenda Almeida Miranda",
-    initials: "BA",
-    rating: 5,
-    date: "september2026",
-    text: "Empresa nota 1000 👏🏻👏🏻",
-    color: "#77516D",
-  },
-] as const;
 
 function GoogleLogo({ size = 28 }: { size?: number }) {
   return (
@@ -292,7 +255,7 @@ export default function Testimonials() {
           className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between"
         >
           <h2 className="max-w-[850px] text-[clamp(2.5rem,5vw,5.3rem)] font-semibold leading-[1.08] tracking-[-0.075em]">
-            {t.titleLine1}
+            {t.titleLine1}{" "}
             <span className="block text-[#00e5f0]">
               {t.titleLine2}
             </span>

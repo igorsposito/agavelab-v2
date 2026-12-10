@@ -65,8 +65,9 @@ export default function TypingText({ phrases }: { phrases: string[] }) {
   return (
     <span
       className={`font-agave-code relative block h-[1.45em] w-full overflow-hidden text-[clamp(1.45rem,2.55vw,2.75rem)] font-normal leading-[1.45] tracking-[-0.065em] text-[#00e5f0]`}
-      aria-label={currentPhrase}
     >
+      {/* Texto completo no HTML (SEO e leitores de tela); a animação é só visual. */}
+      <span className="sr-only">{phrases[0]}</span>
       <span className="whitespace-nowrap" aria-hidden="true">
         {displayedText}
         {!reducedMotion && (

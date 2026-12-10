@@ -2,9 +2,9 @@ import type { Dictionary } from "./pt";
 
 const en: Dictionary = {
   meta: {
-    title: "Ágave Lab | Website and Landing Page Development",
+    title: "Web Development Agency in Brazil | Next.js | Ágave Lab",
     description:
-      "Ágave Lab is a Brazilian web development studio. We build professional websites, high-converting landing pages, platforms and custom systems for companies worldwide.",
+      "Brazilian web development studio building fast websites, landing pages and web apps with Next.js and React for companies in Brazil and worldwide.",
     keywords: [
       "Ágave Lab",
       "Agave Lab",
@@ -248,6 +248,7 @@ const en: Dictionary = {
       "Speed Optimization",
     ],
     rights: "© 2026 Ágave Lab. All rights reserved.",
+    location: "Based in Vitória da Conquista, Bahia, Brazil · Serving clients worldwide",
     whatsappAria: "Chat on WhatsApp",
   },
 

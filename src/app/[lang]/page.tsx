@@ -12,6 +12,9 @@ import Footer from "@/components/Footer";
 
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import JsonLd from "@/components/seo/JsonLd";
+import { reviews } from "@/content/reviews";
+import { reviewsLd } from "@/lib/seo";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -21,6 +24,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <JsonLd data={reviewsLd(reviews)} />
       <Header />
 
       <main>

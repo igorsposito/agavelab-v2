@@ -13,6 +13,23 @@ import Image from "next/image";
 
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
+import { useSectionHref } from "@/i18n/useSectionHref";
+
+/** Links internos em pt-BR (páginas de serviço, locais e conteúdo). */
+const ptSolutions = [
+  { label: "Criação de Sites Institucionais", href: "/criacao-de-sites-institucionais" },
+  { label: "Landing Pages de Alta Conversão", href: "/criacao-de-landing-pages" },
+  { label: "Sistemas Web Sob Medida", href: "/desenvolvimento-de-sistemas-web" },
+  { label: "Loja Virtual", href: "/criacao-de-loja-virtual" },
+  { label: "Redesign & UI/UX", href: "/redesign-de-sites" },
+  { label: "Otimização de Velocidade", href: "/otimizacao-de-velocidade-de-sites" },
+  { label: "Sites em Vitória da Conquista", href: "/criacao-de-sites-vitoria-da-conquista" },
+];
+
+const ptExtraNavigation = [
+  { label: "Portfólio", href: "/portfolio" },
+  { label: "Blog", href: "/blog" },
+];
 
 const navigationLinks = [
   { key: "home", href: "#inicio" },
@@ -68,15 +85,27 @@ function WhatsAppButton({ href, label }: { href: string; label: string }) {
 }
 
 
-export default function Footer() {
-  const { dict } = useI18n();
+export default function Footer({
+  whatsappMessage,
+}: {
+  /** Mensagem pré-preenchida do WhatsApp específica da página. */
+  whatsappMessage?: string;
+} = {}) {
+  const { dict, locale } = useI18n();
+  const { sectionHref } = useSectionHref();
   const t = dict.footer;
-  const WHATSAPP_URL = whatsappLink(dict.whatsapp.startProject);
-  const navigation = navigationLinks.map((link) => ({
-    label: t.navigation[link.key],
-    href: link.href,
-  }));
-  const solutions = t.solutions.map((label) => ({ label, href: "#servicos" }));
+  const WHATSAPP_URL = whatsappLink(whatsappMessage ?? dict.whatsapp.startProject);
+  const navigation = [
+    ...navigationLinks.map((link) => ({
+      label: t.navigation[link.key],
+      href: sectionHref(link.href),
+    })),
+    ...(locale === "pt" ? ptExtraNavigation : []),
+  ];
+  const solutions =
+    locale === "pt"
+      ? ptSolutions
+      : t.solutions.map((label) => ({ label, href: sectionHref("#servicos") }));
   const reducedMotion = useReducedMotion();
 
   return (
@@ -99,7 +128,7 @@ export default function Footer() {
           >
             {/* Coluna 1 */}
             <div>
-              <a href="#inicio" className="inline-flex">
+              <a href={sectionHref("#inicio")} className="inline-flex" aria-label={`${dict.header.homeAria}`}>
                 <Image
                   src="/logo-agave.png"
                   alt="Ágave Lab"
@@ -225,6 +254,10 @@ export default function Footer() {
           <div className="mt-[60px] flex flex-col gap-4 border-t border-white/[0.09] pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[13px] tracking-[0.01em] text-[#aabbd5]">
               {t.rights}
+            </p>
+
+            <p className="text-[13px] tracking-[0.01em] text-[#aabbd5]">
+              {t.location}
             </p>
 
             <p className="text-[13px] tracking-[0.01em] text-[#aabbd5]">

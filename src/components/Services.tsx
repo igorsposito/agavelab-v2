@@ -25,6 +25,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const serviceVisuals = [
   {
     id: "01",
+    href: "/criacao-de-landing-pages",
     image:
       "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=70",
     icon: MousePointer2,
@@ -33,6 +34,7 @@ const serviceVisuals = [
   },
   {
     id: "02",
+    href: "/criacao-de-sites-institucionais",
     image:
       "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=70",
     icon: Globe2,
@@ -41,6 +43,7 @@ const serviceVisuals = [
   },
   {
     id: "03",
+    href: "/desenvolvimento-de-sistemas-web",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=70",
     icon: Workflow,
@@ -49,6 +52,7 @@ const serviceVisuals = [
   },
   {
     id: "04",
+    href: "/ui-ux-design",
     image:
       "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&q=70",
     icon: Layers3,
@@ -70,7 +74,7 @@ function ServiceCard({
   service: Service;
   index: number;
 }) {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const t = dict.services;
   const cardRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -274,7 +278,13 @@ function ServiceCard({
             </p>
 
             <h3 className="max-w-[550px] text-[clamp(1.9rem,3vw,3.2rem)] font-semibold leading-[1.12] tracking-[-0.06em] text-white">
-              {service.title}
+              {locale === "pt" ? (
+                <a href={service.href} className="transition-colors hover:text-[#00e5f0]">
+                  {service.title}
+                </a>
+              ) : (
+                service.title
+              )}
             </h3>
 
             <p className="mt-4 max-w-[430px] text-[13px] font-light leading-[1.85] text-slate-200/85 sm:text-[14px]">
@@ -361,7 +371,7 @@ export default function Services() {
           className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between"
         >
           <h2 className="max-w-[800px] text-[clamp(2.5rem,5vw,5.2rem)] font-semibold leading-[1.08] tracking-[-0.075em]">
-            {t.titleLine1}
+            {t.titleLine1}{" "}
             <span className="block text-[#00e5f0]">
               {t.titleLine2}
             </span>
