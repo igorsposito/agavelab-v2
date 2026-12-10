@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { track } from "@vercel/analytics";
 
@@ -10,7 +11,8 @@ import { track } from "@vercel/analytics";
  * depois do carregamento da página, para não pesar na performance.
  * Cliques em links do WhatsApp viram conversões nas três ferramentas.
  */
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+/** ID do Pixel da Ágave Lab (público: aparece no HTML de qualquer forma). */
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1738740324251283";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 type TrackingWindow = Window & {
@@ -19,6 +21,19 @@ type TrackingWindow = Window & {
 };
 
 export default function Tracking() {
+  const pathname = usePathname();
+  const firstPage = useRef(true);
+
+  // Navegação entre páginas sem recarregar: novo PageView no Pixel.
+  // (A primeira visualização é enviada pelo próprio script do Pixel.)
+  useEffect(() => {
+    if (firstPage.current) {
+      firstPage.current = false;
+      return;
+    }
+    (window as TrackingWindow).fbq?.("track", "PageView");
+  }, [pathname]);
+
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("a[href]");
