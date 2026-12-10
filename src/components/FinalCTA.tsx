@@ -143,6 +143,8 @@ export default function FinalCTA() {
         >
           <img
             src="/logo-agave.png"
+            loading="lazy"
+            decoding="async"
             alt=""
             className="h-full w-full object-contain opacity-[0.055] grayscale"
             draggable={false}

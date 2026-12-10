@@ -91,6 +91,8 @@ export default function Process() {
 >
   <img
     src="/logo-agave.png"
+    loading="lazy"
+    decoding="async"
     alt=""
     className="h-full w-full object-contain opacity-[0.09] grayscale blur-[1px]"
   />

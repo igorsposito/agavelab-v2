@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import Image from "next/image";
 import {
   motion,
   useMotionValue,
@@ -233,11 +234,10 @@ export default function RobotHead() {
                   transformStyle: "preserve-3d",
                 }
           }
-          initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 25, scale: 0.96 }
-          }
+          // Performance (LCP): o cartão do robô é o maior elemento da tela e
+          // precisa estar visível já no HTML. A entrada é feita em CSS pelo
+          // wrapper da Hero (.agave-rise), que não depende do JavaScript.
+          initial={false}
           animate={{
             opacity: 1,
             y: 0,
@@ -314,6 +314,18 @@ export default function RobotHead() {
 
             {/* Janela interna */}
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[25px] border border-white/10 bg-[#101d30]">
+              {/* Capa (1º quadro do vídeo): imagem prioritária para o LCP.
+                  O vídeo carrega depois e toca por cima dela. */}
+              <Image
+                src="/videohero-poster.webp"
+                alt=""
+                aria-hidden="true"
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 470px, (min-width: 640px) 600px, 90vw"
+                className="pointer-events-none object-cover"
+              />
               {[0, 1].map((index) => (
                 <video
                   key={index}
@@ -321,7 +333,6 @@ export default function RobotHead() {
                     videoRefs.current[index] = element;
                   }}
                   src={videoReady ? "/videohero.mp4" : undefined}
-                  poster="/videohero-poster.webp"
                   muted
                   playsInline
                   // Só o primeiro vídeo baixa antes; o segundo usa o cache
