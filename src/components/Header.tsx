@@ -17,24 +17,24 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-const links = [
-  { label: "Início", href: "#inicio", icon: House },
-  { label: "Sobre", href: "#sobre", icon: UserRound },
-  { label: "Serviços", href: "#servicos", icon: Layers3 },
-  { label: "Processo", href: "#processo", icon: Workflow },
-  { label: "Avaliações", href: "#depoimentos", icon: Star },
-  { label: "Contato", href: "#contato", icon: MessageCircle },
-];
+import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
 
-const whatsapp =
-  "https://wa.me/5577981315730?text=" +
-  encodeURIComponent(
-    "Olá! Vim pelo site da Ágave Lab e gostaria de conversar sobre um projeto."
-  );
+const sections = [
+  { key: "home", href: "#inicio", icon: House },
+  { key: "about", href: "#sobre", icon: UserRound },
+  { key: "services", href: "#servicos", icon: Layers3 },
+  { key: "process", href: "#processo", icon: Workflow },
+  { key: "reviews", href: "#depoimentos", icon: Star },
+  { key: "contact", href: "#contato", icon: MessageCircle },
+] as const;
 
 const spring = { type: "spring" as const, stiffness: 260, damping: 28 };
 
 export default function Header() {
+  const { dict } = useI18n();
+  const t = dict.header;
+  const links = sections.map((section) => ({ ...section, label: t.nav[section.key] }));
+  const whatsapp = whatsappLink(dict.whatsapp.project);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
@@ -48,7 +48,7 @@ export default function Header() {
       if (!isScrolled) setSidebarExpanded(false);
 
       let current = "#inicio";
-      for (const link of links) {
+      for (const link of sections) {
         const section = document.querySelector(link.href);
         if (
           section &&
@@ -93,11 +93,11 @@ export default function Header() {
             transition={{ duration: 0.4 }}
           >
             <div className="agave-transform-shell">
-              <a href="#inicio" className="agave-transform-logo" aria-label="Ágave Lab — início">
+              <a href="#inicio" className="agave-transform-logo" aria-label={t.homeAria}>
                 <Image src="/logo-agave.png" alt="Ágave Lab" width={165} height={65} priority />
               </a>
 
-              <nav aria-label="Navegação principal" className="agave-transform-nav">
+              <nav aria-label={t.mainNav} className="agave-transform-nav">
                 {links.map((link) => (
                   <a
                     key={link.href}
@@ -115,7 +115,7 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className="agave-transform-cta"
               >
-                Iniciar projeto <ArrowUpRight size={17} />
+                {t.cta} <ArrowUpRight size={17} />
               </a>
             </div>
           </motion.header>
@@ -146,14 +146,14 @@ export default function Header() {
               onMouseLeave={() => setSidebarExpanded(false)}
             >
               <div className="agave-sidebar-top">
-                <a href="#inicio" aria-label="Ágave Lab — início">
+                <a href="#inicio" aria-label={t.homeAria}>
                   <span className="agave-sidebar-mark">a.</span>
                 </a>
                 <button
                   type="button"
                   className="agave-sidebar-toggle"
                   onClick={() => setSidebarExpanded((value) => !value)}
-                  aria-label={sidebarExpanded ? "Recolher navegação" : "Expandir navegação"}
+                  aria-label={sidebarExpanded ? t.collapse : t.expand}
                   aria-expanded={sidebarExpanded}
                 >
                   {sidebarExpanded ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
@@ -161,7 +161,7 @@ export default function Header() {
               </div>
 
               <div className="agave-sidebar-divider" />
-              <nav aria-label="Navegação lateral">
+              <nav aria-label={t.sideNav}>
                 {links.map((link) => {
                   const Icon = link.icon;
                   const active = activeSection === link.href;
@@ -196,7 +196,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="agave-sidebar-contact"
-                title={sidebarExpanded ? undefined : "Iniciar projeto"}
+                title={sidebarExpanded ? undefined : t.cta}
               >
                 <ArrowUpRight size={19} />
                 <AnimatePresence initial={false}>
@@ -207,7 +207,7 @@ export default function Header() {
                       exit={{ opacity: 0, x: -8 }}
                       transition={{ duration: 0.18 }}
                     >
-                      Iniciar projeto
+                      {t.cta}
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -223,7 +223,7 @@ export default function Header() {
           <a
             href="#inicio"
             className="header-brand"
-            aria-label="Ágave Lab — início"
+            aria-label={t.homeAria}
             onClick={() => setMenuOpen(false)}
           >
             <Image
@@ -239,7 +239,7 @@ export default function Header() {
             type="button"
             className="mobile-menu-button"
             onClick={() => setMenuOpen((value) => !value)}
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
           >
@@ -253,7 +253,7 @@ export default function Header() {
           <motion.nav
             id="mobile-navigation"
             className="mobile-navigation"
-            aria-label="Navegação mobile"
+            aria-label={t.mobileNav}
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
@@ -271,7 +271,7 @@ export default function Header() {
               className="mobile-contact"
               onClick={() => setMenuOpen(false)}
             >
-              Iniciar projeto <ArrowUpRight size={18} />
+              {t.cta} <ArrowUpRight size={18} />
             </a>
           </motion.nav>
         )}

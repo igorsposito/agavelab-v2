@@ -20,6 +20,8 @@ import {
   PenLine,
 } from "lucide-react";
 
+import { format, useI18n } from "@/i18n/I18nProvider";
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const GOOGLE_MAPS_URL =
@@ -34,7 +36,7 @@ const reviews = [
     name: "Natália Coutinho",
     initials: "NC",
     rating: 5,
-    date: "Outubro de 2026",
+    date: "october2026",
     text: "Trabalho impecável, empresa confiável, atendimento nota 10.",
     color: "#245B70",
   },
@@ -43,7 +45,7 @@ const reviews = [
     name: "Tiago Ferraz",
     initials: "TF",
     rating: 5,
-    date: "Setembro de 2026",
+    date: "september2026",
     text: "Excelente empresa! Trabalho de muita qualidade, atendimento profissional e sempre utilizando tecnologias rápidas e modernas. Recomendo muito para quem busca desenvolvimento de sites com eficiência e inovação!",
     color: "#385A77",
   },
@@ -52,7 +54,7 @@ const reviews = [
     name: "Matheus Felipe",
     initials: "MF",
     rating: 5,
-    date: "Setembro de 2026",
+    date: "september2026",
     text: "Performance impecável",
     color: "#51418C",
   },
@@ -61,11 +63,11 @@ const reviews = [
     name: "Brenda Almeida Miranda",
     initials: "BA",
     rating: 5,
-    date: "Setembro de 2026",
+    date: "september2026",
     text: "Empresa nota 1000 👏🏻👏🏻",
     color: "#77516D",
   },
-];
+] as const;
 
 function GoogleLogo({ size = 28 }: { size?: number }) {
   return (
@@ -97,10 +99,11 @@ function GoogleLogo({ size = 28 }: { size?: number }) {
 }
 
 function Stars({ rating = 5 }: { rating?: number }) {
+  const { dict } = useI18n();
   return (
     <div
       className="flex items-center gap-1.5"
-      aria-label={`${rating} de 5 estrelas`}
+      aria-label={format(dict.testimonials.starsAria, { rating })}
     >
       {Array.from({ length: rating }).map((_, i) => (
         <Star
@@ -139,6 +142,8 @@ function ReviewText({
 }
 
 export default function Testimonials() {
+  const { dict } = useI18n();
+  const t = dict.testimonials;
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -287,16 +292,14 @@ export default function Testimonials() {
           className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between"
         >
           <h2 className="max-w-[850px] text-[clamp(2.5rem,5vw,5.3rem)] font-semibold leading-[1.08] tracking-[-0.075em]">
-            A confiança de quem
+            {t.titleLine1}
             <span className="block text-[#00e5f0]">
-              já conhece nosso trabalho.
+              {t.titleLine2}
             </span>
           </h2>
 
           <p className="max-w-[340px] text-[14px] font-light leading-[1.85] text-slate-400 sm:text-[16px]">
-            Mais do que projetos, construímos relações.
-            Conheça algumas experiências compartilhadas
-            por quem confia na Ágave.
+            {t.description}
           </p>
         </motion.div>
 
@@ -369,11 +372,11 @@ export default function Testimonials() {
 
                 <div>
                   <h3 className="text-[16px] font-semibold tracking-[-0.03em] sm:text-[18px]">
-                    Avaliações no Google
+                    {t.panelTitle}
                   </h3>
 
                   <p className="mt-1 text-[12px] text-slate-400">
-                    Experiências compartilhadas por nossos clientes
+                    {t.panelSubtitle}
                   </p>
                 </div>
               </div>
@@ -382,7 +385,7 @@ export default function Testimonials() {
                 <Stars />
 
                 <span className="border-l border-white/15 pl-3 text-[12px] text-slate-400">
-                  5 estrelas
+                  {t.fiveStars}
                 </span>
               </div>
             </div>
@@ -408,7 +411,7 @@ export default function Testimonials() {
                     <div className="h-px w-9 bg-cyan-300/25" />
 
                     <span className="text-[12px] text-slate-400">
-                      Depoimento de cliente
+                      {t.reviewLabel}
                     </span>
                   </div>
 
@@ -476,7 +479,7 @@ export default function Testimonials() {
                             </p>
 
                             <p className="mt-1 text-[12px] text-slate-400">
-                              {currentReview.date} · Google
+                              {t.dates[currentReview.date]} · Google
                             </p>
                           </div>
                         </div>
@@ -495,7 +498,7 @@ export default function Testimonials() {
                         onClick={() =>
                           changeReview(index)
                         }
-                        aria-label={`Ver avaliação ${index + 1}`}
+                        aria-label={format(t.viewReview, { n: index + 1 })}
                         aria-current={
                           index === active
                             ? "true"
@@ -514,7 +517,7 @@ export default function Testimonials() {
                     <button
                       type="button"
                       onClick={previousReview}
-                      aria-label="Avaliação anterior"
+                      aria-label={t.previous}
                       className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-all duration-300 hover:border-cyan-300/40 hover:bg-cyan-300/10"
                     >
                       <ArrowLeft size={18} />
@@ -523,7 +526,7 @@ export default function Testimonials() {
                     <button
                       type="button"
                       onClick={nextReview}
-                      aria-label="Próxima avaliação"
+                      aria-label={t.next}
                       className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-all duration-300 hover:border-cyan-300/40 hover:bg-cyan-300/10"
                     >
                       <ArrowRight size={18} />
@@ -536,11 +539,11 @@ export default function Testimonials() {
               <div className="hidden border-l border-white/[0.09] bg-white/[0.025] lg:flex lg:flex-col">
                 <div className="border-b border-white/[0.09] px-7 py-6">
                   <p className="text-[13px] font-medium text-slate-300">
-                    Comentários dos clientes
+                    {t.listTitle}
                   </p>
 
                   <p className="mt-1 text-[11px] text-slate-500">
-                    Selecione para visualizar
+                    {t.listSubtitle}
                   </p>
                 </div>
 
@@ -620,11 +623,11 @@ export default function Testimonials() {
             <div className="relative z-10 flex flex-col gap-5 border-t border-white/[0.09] bg-white/[0.025] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
               <div className="flex flex-col gap-1">
                 <p className="text-[13px] font-medium text-slate-200">
-                  Sua opinião também importa.
+                  {t.footerTitle}
                 </p>
 
                 <p className="text-[12px] text-slate-400">
-                  Compartilhe sua experiência com a Ágave Lab.
+                  {t.footerSubtitle}
                 </p>
               </div>
 
@@ -636,7 +639,7 @@ export default function Testimonials() {
                   rel="noopener noreferrer"
                   className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.055] px-5 text-[13px] font-medium !text-white transition-all duration-300 hover:border-cyan-300/35 hover:bg-white/[0.09]"
                 >
-                  Ver no Google
+                  {t.viewOnGoogle}
 
                   <ArrowUpRight
                     size={16}
@@ -653,7 +656,7 @@ export default function Testimonials() {
                 >
                   <PenLine size={16} />
 
-                  Faça sua avaliação
+                  {t.writeReview}
 
                   <ArrowUpRight
                     size={16}

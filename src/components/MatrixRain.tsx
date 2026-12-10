@@ -38,10 +38,11 @@ export default function MatrixRain() {
 
     const createStreams = () => {
       // Mais colunas distribuídas por toda a Hero
-      const count = Math.min(
-        200,
-        Math.max(65, Math.floor(width / 11))
-      );
+      // Telas pequenas (celular) recebem menos colunas: menos trabalho por frame.
+      const count =
+        width < 768
+          ? Math.max(30, Math.floor(width / 13))
+          : Math.min(160, Math.max(65, Math.floor(width / 12)));
 
       streams = Array.from({ length: count }, () => {
         const length = 9 + Math.floor(Math.random() * 18);
@@ -52,10 +53,10 @@ export default function MatrixRain() {
           speed: 0.5 + Math.random() * 1.5,
           length,
           opacity: 0.13 + Math.random() * 0.22,
-          size: 10 + Math.random() * 4,
+          size: 10 + Math.floor(Math.random() * 3) * 2,
           chars: Array.from({ length }, randomChar),
         };
-      });
+      }).sort((a, b) => a.size - b.size);
     };
 
     const resize = () => {
@@ -72,10 +73,20 @@ export default function MatrixRain() {
       createStreams();
     };
 
-    const draw = () => {
+    // Limita a ~30 fps: a chuva é decorativa e não precisa de 60 fps.
+    const FRAME_INTERVAL = 1000 / 30;
+    let lastTime = 0;
+
+    const draw = (time = 0) => {
       animationId = 0;
 
       if (!visible || document.hidden) return;
+
+      if (time - lastTime < FRAME_INTERVAL) {
+        animationId = requestAnimationFrame(draw);
+        return;
+      }
+      lastTime = time;
 
       frame++;
 
@@ -83,8 +94,14 @@ export default function MatrixRain() {
       context.textAlign = "center";
       context.textBaseline = "middle";
 
+      let currentFont = "";
+
       streams.forEach((stream) => {
-        context.font = `${stream.size}px monospace`;
+        const font = `${stream.size}px monospace`;
+        if (font !== currentFont) {
+          context.font = font;
+          currentFont = font;
+        }
 
         for (let i = 0; i < stream.length; i++) {
           const y = stream.y - i * stream.size * 1.35;
@@ -102,9 +119,9 @@ export default function MatrixRain() {
           context.fillText(stream.chars[i], stream.x, y);
         }
 
-        stream.y += stream.speed;
+        stream.y += stream.speed * 2;
 
-        if (frame % 9 === 0 && Math.random() > 0.45) {
+        if (frame % 5 === 0 && Math.random() > 0.45) {
           const index = Math.floor(Math.random() * stream.length);
           stream.chars[index] = randomChar();
         }
@@ -140,13 +157,24 @@ export default function MatrixRain() {
 
     const resizeObserver = new ResizeObserver(resize);
 
-    resize();
-    resizeObserver.observe(canvas);
-    observer.observe(canvas);
+    // Começa só quando o navegador estiver ocioso, para não atrasar o carregamento.
+    const start = () => {
+      resize();
+      resizeObserver.observe(canvas);
+      observer.observe(canvas);
+    };
+
+    const idleId =
+      "requestIdleCallback" in window
+        ? window.requestIdleCallback(start, { timeout: 1500 })
+        : undefined;
+    const timeoutId = idleId === undefined ? setTimeout(start, 200) : undefined;
 
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
       observer.disconnect();
       resizeObserver.disconnect();
       cancelAnimationFrame(animationId);

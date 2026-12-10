@@ -11,48 +11,26 @@ import {
 } from "react-icons/fa6";
 import Image from "next/image";
 
-const WHATSAPP_URL =
-  "https://wa.me/5577981315730?text=" +
-  encodeURIComponent(
-    "Olá! Vim pelo site da Ágave Lab e gostaria de iniciar um projeto."
-  );
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
 
-const navigation = [
-  { label: "Início", href: "#inicio" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Sobre a Ágave", href: "#sobre" },
-  { label: "Como trabalhamos", href: "#processo" },
-  { label: "Avaliações", href: "#depoimentos" },
-  { label: "Contato", href: "#contato" },
-];
-
-const solutions = [
-  {
-    label: "Landing Pages de Alta Conversão",
-    href: "#servicos",
-  },
-  {
-    label: "Sites Institucionais",
-    href: "#servicos",
-  },
-  {
-    label: "Redesign & UI/UX",
-    href: "#servicos",
-  },
-  {
-    label: "Otimização de Velocidade",
-    href: "#servicos",
-  },
-];
+const navigationLinks = [
+  { key: "home", href: "#inicio" },
+  { key: "services", href: "#servicos" },
+  { key: "about", href: "#sobre" },
+  { key: "process", href: "#processo" },
+  { key: "reviews", href: "#depoimentos" },
+  { key: "contact", href: "#contato" },
+] as const;
 
 
-function WhatsAppButton() {
+function WhatsAppButton({ href, label }: { href: string; label: string }) {
   return (
     <a
-      href={WHATSAPP_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Falar no WhatsApp"
+      aria-label={label}
       className="group fixed bottom-7 right-7 z-[90] flex h-[60px] w-[60px] items-center justify-center rounded-full max-sm:bottom-5 max-sm:right-5 max-sm:h-[56px] max-sm:w-[56px]"
     >
       {/* Pista circular com luz neon giratória */}
@@ -91,6 +69,14 @@ function WhatsAppButton() {
 
 
 export default function Footer() {
+  const { dict } = useI18n();
+  const t = dict.footer;
+  const WHATSAPP_URL = whatsappLink(dict.whatsapp.startProject);
+  const navigation = navigationLinks.map((link) => ({
+    label: t.navigation[link.key],
+    href: link.href,
+  }));
+  const solutions = t.solutions.map((label) => ({ label, href: "#servicos" }));
   const reducedMotion = useReducedMotion();
 
   return (
@@ -124,8 +110,7 @@ export default function Footer() {
               </a>
 
               <p className="mt-5 max-w-[340px] text-[15px] leading-[1.65] text-[#aabbd5]">
-                Design e código de alto nível para marcas
-                que buscam autoridade digital.
+                {t.tagline}
               </p>
 
               <div className="mt-7 flex flex-col gap-4">
@@ -190,7 +175,7 @@ export default function Footer() {
             {/* Coluna 2 */}
             <div className="hidden md:block">
              <h3 className="mb-6 text-[18px] font-semibold tracking-[-0.03em]">
-                 Navegação
+                 {t.navigationTitle}
               </h3>
 
               <ul className="flex flex-col gap-[17px]">
@@ -214,7 +199,7 @@ export default function Footer() {
             {/* Coluna 3 */}
             <div className="hidden md:block">
                 <h3 className="mb-6 text-[18px] font-semibold tracking-[-0.03em]">
-                    Soluções
+                    {t.solutionsTitle}
               </h3>
 
               <ul className="flex flex-col gap-[17px]">
@@ -239,7 +224,7 @@ export default function Footer() {
           {/* Copyright */}
           <div className="mt-[60px] flex flex-col gap-4 border-t border-white/[0.09] pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[13px] tracking-[0.01em] text-[#aabbd5]">
-              © 2026 Ágave Lab. Todos os direitos reservados.
+              {t.rights}
             </p>
 
             <p className="text-[13px] tracking-[0.01em] text-[#aabbd5]">
@@ -249,7 +234,8 @@ export default function Footer() {
         </div>
       </footer>
 
-      <WhatsAppButton />
+      <LanguageSwitcher />
+      <WhatsAppButton href={WHATSAPP_URL} label={t.whatsappAria} />
     </>
   );
 }

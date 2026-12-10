@@ -118,21 +118,66 @@ export default function RobotHead() {
     [startCrossfade]
   );
 
+  // Performance: o vídeo (~3 MB) só começa a baixar depois que a página
+  // terminou de carregar, para não competir com HTML, CSS, JS e fontes.
+  const [videoReady, setVideoReady] = useState(false);
+
   useEffect(() => {
-    const first = videoRefs.current[0];
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    const enable = () => {
+      if ("requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(() => setVideoReady(true), {
+          timeout: 2000,
+        });
+      } else {
+        timeoutId = setTimeout(() => setVideoReady(true), 300);
+      }
+    };
+
+    if (document.readyState === "complete") enable();
+    else window.addEventListener("load", enable, { once: true });
+
+    return () => {
+      window.removeEventListener("load", enable);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!videoReady) return;
+
+    const videos = videoRefs.current.slice();
+    const first = videos[0];
 
     first?.play().catch(() => {
       // Reprodução automática pode ser bloqueada pelo navegador.
     });
 
+    // Pausa o vídeo fora da tela para poupar CPU/bateria.
+    const container = first?.parentElement;
+    const observer = container
+      ? new IntersectionObserver(([entry]) => {
+          const active = videoRefs.current[activeRef.current];
+          if (!active) return;
+          if (entry.isIntersecting) active.play().catch(() => {});
+          else active.pause();
+        })
+      : null;
+
+    if (container) observer?.observe(container);
+
     return () => {
+      observer?.disconnect();
       clearTransitionTimer();
 
-      videoRefs.current.forEach((video) => {
+      videos.forEach((video) => {
         video?.pause();
       });
     };
-  }, [clearTransitionTimer]);
+  }, [clearTransitionTimer, videoReady]);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (reducedMotion || event.pointerType === "touch") return;
@@ -275,11 +320,14 @@ export default function RobotHead() {
                   ref={(element) => {
                     videoRefs.current[index] = element;
                   }}
-                  src="/videohero.mp4"
+                  src={videoReady ? "/videohero.mp4" : undefined}
+                  poster="/videohero-poster.webp"
                   muted
                   playsInline
-                  preload="auto"
-                  autoPlay={index === 0}
+                  // Só o primeiro vídeo baixa antes; o segundo usa o cache
+                  // quando o crossfade começa.
+                  preload={index === 0 ? "auto" : "none"}
+                  autoPlay={videoReady && index === 0}
                   aria-hidden="true"
                   onTimeUpdate={() =>
                     handleTimeUpdate(index as 0 | 1)

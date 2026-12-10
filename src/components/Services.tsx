@@ -18,60 +18,50 @@ import {
   Workflow,
 } from "lucide-react";
 
+import { format, useI18n, whatsappLink } from "@/i18n/I18nProvider";
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const services = [
+const serviceVisuals = [
   {
     id: "01",
-    title: "Landing Pages",
-    description:
-      "Experiências digitais criadas para transformar visitantes em oportunidades.",
     image:
-      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=70",
     icon: MousePointer2,
     className: "lg:col-span-7",
     imagePosition: "center",
-    category: "Conversão e estratégia",
   },
   {
     id: "02",
-    title: "Sites Institucionais",
-    description:
-      "Presença digital que transmite autoridade e valoriza a identidade da sua marca.",
     image:
-      "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=70",
     icon: Globe2,
     className: "lg:col-span-5",
     imagePosition: "center",
-    category: "Presença e autoridade",
   },
   {
     id: "03",
-    title: "Sistemas Sob Medida",
-    description:
-      "Soluções inteligentes que simplificam processos e acompanham a evolução do seu negócio.",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=70",
     icon: Workflow,
     className: "lg:col-span-5",
     imagePosition: "center",
-    category: "Tecnologia e inovação",
   },
   {
     id: "04",
-    title: "Design & Interfaces",
-    description:
-      "Design que combina estética, personalidade e experiências intuitivas.",
     image:
-      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&q=70",
     icon: Layers3,
     className: "lg:col-span-7",
     imagePosition: "center",
-    category: "Criatividade e experiência",
   },
 ];
 
-type Service = (typeof services)[number];
+type Service = (typeof serviceVisuals)[number] & {
+  title: string;
+  description: string;
+  category: string;
+};
 
 function ServiceCard({
   service,
@@ -80,6 +70,8 @@ function ServiceCard({
   service: Service;
   index: number;
 }) {
+  const { dict } = useI18n();
+  const t = dict.services;
   const cardRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -160,11 +152,9 @@ function ServiceCard({
     mouseY.set(0.5);
   }
 
-  const whatsappUrl =
-    "https://wa.me/5577981315730?text=" +
-    encodeURIComponent(
-      `Olá! Vim pelo site da Ágave Lab e gostaria de saber mais sobre ${service.title}.`
-    );
+  const whatsappUrl = whatsappLink(
+    format(dict.whatsapp.aboutService, { service: service.title })
+  );
 
   const Icon = service.icon;
 
@@ -226,8 +216,13 @@ function ServiceCard({
           }
         >
           <img
-            src={service.image}
-            alt={`Imagem ilustrativa de ${service.title}`}
+            src={`${service.image}&w=1000`}
+            srcSet={[640, 1000, 1400]
+              .map((w) => `${service.image}&w=${w} ${w}w`)
+              .join(", ")}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            decoding="async"
+            alt={format(t.imageAlt, { service: service.title })}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.09]"
             style={{
@@ -288,14 +283,14 @@ function ServiceCard({
 
             <div className="mt-7 flex items-center justify-between gap-4 border-t border-white/[0.15] pt-5">
               <span className="text-[12px] text-white/60">
-                Desenvolvido com propósito.
+                {t.cardFooter}
               </span>
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Conversar sobre ${service.title}`}
+                aria-label={format(t.cardAria, { service: service.title })}
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-xl transition-all duration-300 hover:border-[#00e5f0] hover:bg-[#00e5f0] hover:text-[#07111f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
               >
                 <ArrowUpRight size={20} />
@@ -312,6 +307,12 @@ function ServiceCard({
 }
 
 export default function Services() {
+  const { dict } = useI18n();
+  const t = dict.services;
+  const services = serviceVisuals.map((visual, index) => ({
+    ...visual,
+    ...t.items[index],
+  }));
   const reducedMotion = useReducedMotion();
 
   return (
@@ -360,15 +361,14 @@ export default function Services() {
           className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between"
         >
           <h2 className="max-w-[800px] text-[clamp(2.5rem,5vw,5.2rem)] font-semibold leading-[1.08] tracking-[-0.075em]">
-            Criamos experiências.
+            {t.titleLine1}
             <span className="block text-[#00e5f0]">
-              Não apenas sites.
+              {t.titleLine2}
             </span>
           </h2>
 
           <p className="max-w-[350px] text-[14px] font-light leading-[1.85] text-slate-400 sm:text-[16px]">
-            Do primeiro conceito à última linha de código,
-            criamos soluções digitais que fazem a diferença.
+            {t.description}
           </p>
         </motion.div>
 
@@ -405,22 +405,17 @@ export default function Services() {
             />
 
             <p className="text-[13px] text-slate-400">
-              Design, estratégia e tecnologia em sintonia.
+              {t.closing}
             </p>
           </div>
 
           <a
-            href={
-              "https://wa.me/5577981315730?text=" +
-              encodeURIComponent(
-                "Olá! Vim pelo site da Ágave Lab e gostaria de conversar sobre um projeto."
-              )
-            }
+            href={whatsappLink(dict.whatsapp.project)}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 self-start text-[14px] font-medium text-[#00e5f0] transition-colors hover:text-white sm:self-auto"
           >
-            Vamos criar algo juntos?
+            {t.cta}
             <ArrowUpRight
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"

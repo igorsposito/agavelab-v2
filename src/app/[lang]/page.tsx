@@ -1,4 +1,6 @@
 
+import { notFound } from "next/navigation";
+
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -8,7 +10,15 @@ import Testimonials from "@/components/Testimonials";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
-export default function Home() {
+import { hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const { page } = await getDictionary(lang);
+
   return (
     <>
       <Header />
@@ -25,13 +35,13 @@ export default function Home() {
         <section
           id="servicos"
           className="anchor-placeholder"
-          aria-label="Serviços — em desenvolvimento"
+          aria-label={page.servicesPlaceholder}
         />
 
         <section
           id="projetos"
           className="anchor-placeholder"
-          aria-label="Projetos — em desenvolvimento"
+          aria-label={page.projectsPlaceholder}
         />
       </main>
     </>

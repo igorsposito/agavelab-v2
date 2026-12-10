@@ -2,27 +2,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Fira_Code } from "next/font/google";
 import { useReducedMotion } from "motion/react";
-
-const firaCode = Fira_Code({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const phrases = [
-  "geram resultados.",
-  "conectam marcas.",
-  "criam impacto.",
-  "fazem diferença.",
-];
 
 const TYPING_SPEED = 75;
 const DELETING_SPEED = 38;
 const PAUSE_DURATION = 1900;
 
-export default function TypingText() {
+export default function TypingText({ phrases }: { phrases: string[] }) {
   const reducedMotion = useReducedMotion();
 
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -64,6 +50,7 @@ export default function TypingText() {
     characterCount,
     deleting,
     phraseIndex,
+    phrases,
     reducedMotion,
   ]);
 
@@ -77,7 +64,7 @@ export default function TypingText() {
 
   return (
     <span
-      className={`${firaCode.className} relative block h-[1.45em] w-full overflow-hidden text-[clamp(1.45rem,2.55vw,2.75rem)] font-normal leading-[1.45] tracking-[-0.065em] text-[#00e5f0]`}
+      className={`font-agave-code relative block h-[1.45em] w-full overflow-hidden text-[clamp(1.45rem,2.55vw,2.75rem)] font-normal leading-[1.45] tracking-[-0.065em] text-[#00e5f0]`}
       aria-label={currentPhrase}
     >
       <span className="whitespace-nowrap" aria-hidden="true">

@@ -50,21 +50,13 @@ import {
 
 } from "lucide-react";
 
+import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
+
 
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 
-
-const whatsappUrl =
-
-  "https://wa.me/5577981315730?text=" +
-
-  encodeURIComponent(
-
-    "Olá! Vim pelo site da Ágave Lab e gostaria de conversar sobre um projeto."
-
-  );
 
 
 
@@ -94,39 +86,9 @@ const technologies = [
 
 
 
-const services = [
+const serviceIcons = [MonitorSmartphone, Layers3, Database];
 
-  {
-
-    icon: MonitorSmartphone,
-
-    title: "Sites & Landing Pages",
-
-    description: "Experiências pensadas para converter.",
-
-  },
-
-  {
-
-    icon: Layers3,
-
-    title: "Design & Interfaces",
-
-    description: "Identidade, usabilidade e personalidade.",
-
-  },
-
-  {
-
-    icon: Database,
-
-    title: "Sistemas sob medida",
-
-    description: "Tecnologia para desafios reais.",
-
-  },
-
-];
+const processIcons = [Sparkles, Code2, Globe2];
 
 
 
@@ -171,6 +133,20 @@ function GlassCard({
 
 
 export default function About() {
+
+  const { dict } = useI18n();
+
+  const t = dict.about;
+
+  const whatsappUrl = whatsappLink(dict.whatsapp.project);
+
+  const services = t.services.map((service, index) => ({
+
+    ...service,
+
+    icon: serviceIcons[index],
+
+  }));
 
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -472,11 +448,11 @@ const cursorGlow = useMotionTemplate`
 
         {Array.from({ length: 80 }, (_, i) => (
 
-          <motion.span
+          <span
 
             key={i}
 
-            className="absolute h-[3px] w-[3px] rounded-full bg-cyan-300/60 shadow-[0_0_12px_rgba(0,229,240,0.5)]"
+            className="agave-particle absolute h-[3px] w-[3px] rounded-full bg-cyan-300/60 shadow-[0_0_12px_rgba(0,229,240,0.5)]"
 
             style={{
 
@@ -484,39 +460,15 @@ const cursorGlow = useMotionTemplate`
 
               top: `${8 + ((i * 29) % 85)}%`,
 
-            }}
+              "--dx": `${i % 2 === 0 ? 12 : -12}px`,
 
-            animate={
+              "--dy": `${-20 - (i % 4) * 7}px`,
 
-  reducedMotion
+              "--duration": `${4 + (i % 6) * 0.7}s`,
 
-    ? undefined
+              "--delay": `${(i % 12) * 0.35}s`,
 
-    : {
-
-        x: [0, (i % 2 === 0 ? 12 : -12), 0],
-
-        y: [0, -20 - (i % 4) * 7, 0],
-
-        opacity: [0.1, 0.85, 0.1],
-
-        scale: [0.8, 1.4, 0.8],
-
-      }
-
-}
-
-transition={{
-
-  duration: 4 + (i % 6) * 0.7,
-
-  delay: (i % 12) * 0.35,
-
-  repeat: Infinity,
-
-  ease: "easeInOut",
-
-}}
+            } as React.CSSProperties}
 
           />
 
@@ -638,7 +590,7 @@ transition={{
 
                     <Terminal size={14} className="text-[#00e5f0]" />
 
-                    agave-lab / sobre
+                    {t.breadcrumb}
 
                   </div>
 
@@ -664,15 +616,14 @@ transition={{
                 <div className="mb-7 grid items-center gap-6 lg:mb-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
                   <motion.div {...reveal(0.08)} className="min-w-0">
                     <h2 className="max-w-[650px] text-[clamp(2rem,3vw,3.6rem)] font-semibold leading-[1.12] tracking-[-0.065em]">
-                      A tecnologia nos move.
+                      {t.titleLine1}
                       <span className="block text-[#00e5f0]">
-                        O propósito nos define.
+                        {t.titleLine2}
                       </span>
                     </h2>
 
                     <p className="mt-4 max-w-[570px] text-[14px] font-light leading-[1.8] text-slate-300 sm:text-[16px]">
-                      Unimos desenvolvimento, design e estratégia para transformar
-                      ideias em experiências digitais que realmente fazem a diferença.
+                      {t.description}
                     </p>
                   </motion.div>
 
@@ -680,7 +631,7 @@ transition={{
                     <div className="relative h-[270px] overflow-hidden rounded-[22px] border border-white/[0.15] bg-[#071523]/50 shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:h-[300px] lg:h-[250px] xl:h-[280px]">
                       <Image
                         src="/perfilagave.png"
-                        alt="Igor Spósito, cofundador da Ágave Lab"
+                        alt={t.photoAlt}
                         fill
                         sizes="(min-width: 1024px) 40vw, 100vw"
                         className="object-cover object-center"
@@ -691,7 +642,7 @@ transition={{
                           Igor Spósito
                         </p>
                         <p className="mt-1 text-[12px] text-slate-300">
-                          Cofundador da Ágave Lab
+                          {t.founderRole}
                         </p>
                       </div>
                     </div>
@@ -710,13 +661,13 @@ transition={{
 
         <p className="text-[clamp(1.4rem,2vw,1.85rem)] font-semibold leading-tight tracking-[-0.07em]">
 
-          2013
+          {t.stat1Value}
 
         </p>
 
         <p className="mt-1 text-[10px] leading-snug text-slate-400">
 
-          Início da trajetória em tecnologia
+          {t.stat1Label}
 
         </p>
 
@@ -732,13 +683,13 @@ transition={{
 
         <p className="text-[clamp(1.4rem,2vw,1.85rem)] font-semibold leading-tight tracking-[-0.07em]">
 
-          4 anos
+          {t.stat2Value}
 
         </p>
 
         <p className="mt-1 text-[10px] leading-snug text-slate-400">
 
-          Experiência em gestão de TI
+          {t.stat2Label}
 
         </p>
 
@@ -832,7 +783,7 @@ transition={{
 
                       <h3 className="text-[17px] font-medium tracking-[-0.035em] sm:text-[20px]">
 
-                        Tecnologias que fazem parte do nosso universo.
+                        {t.techTitle}
 
                       </h3>
 
@@ -978,13 +929,13 @@ transition={{
 
                           <h3 className="text-[14px] font-medium">
 
-                            Da ideia à experiência.
+                            {t.processTitle}
 
                           </h3>
 
                           <p className="mt-1 text-[11px] text-slate-400">
 
-                            Estratégia, criação e tecnologia.
+                            {t.processSubtitle}
 
                           </p>
 
@@ -996,15 +947,11 @@ transition={{
 
                       <div className="flex items-center gap-2 sm:gap-3">
 
-                        {[
+                        {t.processSteps.map((label, index) => {
 
-                          { icon: Sparkles, label: "Ideia" },
+                          const item = { icon: processIcons[index], label };
 
-                          { icon: Code2, label: "Código" },
-
-                          { icon: Globe2, label: "Web" },
-
-                        ].map((item, index) => (
+                          return (
 
                           <div
 
@@ -1048,7 +995,9 @@ transition={{
 
                           </div>
 
-                        ))}
+                          );
+
+                        })}
 
                       </div>
 
@@ -1070,13 +1019,13 @@ transition={{
 
                   <p className="text-[14px] font-medium sm:text-[15px]">
 
-                    Vamos transformar sua próxima ideia em realidade?
+                    {t.footerTitle}
 
                   </p>
 
                   <p className="mt-1 text-[12px] text-slate-400">
 
-                    Sua marca merece uma experiência digital à altura.
+                    {t.footerSubtitle}
 
                   </p>
 
@@ -1106,7 +1055,7 @@ transition={{
 
                 >
 
-                  Iniciar um projeto
+                  {t.cta}
 
                   <ArrowUpRight
 

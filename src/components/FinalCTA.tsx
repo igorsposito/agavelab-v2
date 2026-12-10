@@ -13,15 +13,14 @@ import {
 } from "motion/react";
 import { ArrowUpRight, ArrowRight, MoveUpRight } from "lucide-react";
 
+import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const WHATSAPP_URL =
-  "https://wa.me/5577981315730?text=" +
-  encodeURIComponent(
-    "Olá! Vim pelo site da Ágave Lab e gostaria de conversar sobre o desenvolvimento de um projeto."
-  );
-
 export default function FinalCTA() {
+  const { dict } = useI18n();
+  const t = dict.finalCta;
+  const WHATSAPP_URL = whatsappLink(dict.whatsapp.projectDevelopment);
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -190,15 +189,15 @@ export default function FinalCTA() {
             }}
             className="text-[clamp(3rem,7.4vw,8.5rem)] font-semibold leading-[1.03] tracking-[-0.085em]"
           >
-            Sua próxima
+            {t.titleLine1}
             <span className="block">
-              grande ideia
+              {t.titleLine2}
             </span>
             <span className="block text-[#00e5f0]">
-              merece sair
+              {t.titleLine3}
             </span>
             <span className="block">
-              do papel.
+              {t.titleLine4}
             </span>
           </motion.h2>
 
@@ -225,15 +224,11 @@ export default function FinalCTA() {
           >
             <div className="max-w-[510px]">
               <p className="text-[15px] font-light leading-[1.9] text-slate-300 sm:text-[17px]">
-                Tem uma ideia, um desafio ou um projeto
-                esperando para acontecer? A gente
-                transforma isso em uma experiência
-                digital que faz a diferença.
+                {t.description}
               </p>
 
               <p className="mt-5 text-[13px] leading-[1.8] text-slate-500">
-                Conte com a Ágave Lab para dar o
-                próximo passo.
+                {t.note}
               </p>
             </div>
 
@@ -246,7 +241,7 @@ export default function FinalCTA() {
                 className="group relative inline-flex min-h-[60px] items-center justify-center gap-5 overflow-hidden rounded-full bg-[#00e5f0] px-8 text-[14px] font-semibold !text-[#061321] shadow-[0_12px_45px_rgba(0,229,240,0.18)] transition-all duration-300 hover:bg-[#67f5fa] hover:!text-[#061321] hover:shadow-[0_15px_55px_rgba(0,229,240,0.3)]"
               >
                 <span className="relative z-10">
-                  Vamos conversar
+                  {t.cta}
                 </span>
 
                 <ArrowUpRight
@@ -261,7 +256,7 @@ export default function FinalCTA() {
                 rel="noopener noreferrer"
                 className="group inline-flex min-h-[60px] items-center justify-center gap-3 rounded-full border border-white/[0.16] bg-white/[0.045] px-7 text-[14px] font-medium !text-white backdrop-blur-xl transition-all duration-300 hover:border-cyan-300/35 hover:bg-white/[0.085]"
               >
-                Nosso Instagram
+                {t.instagram}
 
                 <ArrowRight
                   size={18}
@@ -296,7 +291,7 @@ export default function FinalCTA() {
           </div>
 
           <p className="text-[12px] tracking-[0.01em] text-slate-400 sm:text-[13px]">
-            Grandes projetos começam com uma conversa.
+            {t.bottom}
           </p>
         </motion.div>
       </div>

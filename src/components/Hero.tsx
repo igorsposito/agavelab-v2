@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { Lexend } from "next/font/google";
 import {
   motion,
   useMotionTemplate,
@@ -16,22 +15,12 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import RobotHead from "@/components/RobotHead";
 import TypingText from "@/components/TypingText";
 import MatrixRain from "@/components/MatrixRain";
-
-const lexend = Lexend({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
-
-const ease = [0.22, 1, 0.36, 1] as const;
-
-const whatsappUrl =
-  "https://wa.me/5577981315730?text=" +
-  encodeURIComponent(
-    "Olá! Vim pelo site da Ágave Lab e gostaria de conversar sobre um projeto."
-  );
+import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
 
 export default function Hero() {
+  const { dict } = useI18n();
+  const t = dict.hero;
+  const whatsappUrl = whatsappLink(dict.whatsapp.project);
   const reducedMotion = useReducedMotion();
 
   const pointerX = useMotionValue(50);
@@ -75,23 +64,10 @@ export default function Hero() {
     };
   }, [pointerX, pointerY, reducedMotion]);
 
-  const entrance = (delay: number) =>
-    reducedMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 25 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            duration: 0.95,
-            delay,
-            ease,
-          },
-        };
-
   return (
     <section
       id="inicio"
-      className={`${lexend.className} relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-[#050b18] text-white`}
+      className={`font-agave relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-[#050b18] text-white`}
     >
       {/* Ambiente e profundidade */}
       <div
@@ -175,9 +151,9 @@ export default function Hero() {
         "
       >
         {/* Robô: fundo no mobile, coluna direita no desktop */}
-        <motion.div
-          {...entrance(0.25)}
-          className="
+        <div
+          style={{ animationDelay: "0.25s" }}
+          className="agave-rise 
             absolute inset-x-0 top-[76px] z-0
             mx-auto flex h-[490px] w-full
             max-w-[510px] items-center justify-center
@@ -188,7 +164,7 @@ export default function Hero() {
           "
         >
           <RobotHead />
-        </motion.div>
+        </div>
 
         {/* Degradê para integrar vídeo e texto no mobile */}
         <div
@@ -213,9 +189,9 @@ export default function Hero() {
             lg:col-start-1 lg:row-start-1
           "
         >
-          <motion.h1
-            {...entrance(0.1)}
-            className="
+          <h1
+            style={{ animationDelay: "0.1s" }}
+            className="agave-rise 
               text-[clamp(2.05rem,8.1vw,3rem)]
               font-semibold leading-[1.17]
               tracking-[-0.06em]
@@ -225,19 +201,19 @@ export default function Hero() {
             "
           >
             <span className="block">
-              Criamos experiências
+              {t.titleLine1}
             </span>
 
             <span className="block">
-              digitais que
+              {t.titleLine2}
             </span>
 
-            <TypingText />
-          </motion.h1>
+            <TypingText phrases={t.typing} />
+          </h1>
 
-          <motion.p
-            {...entrance(0.25)}
-            className="
+          <p
+            style={{ animationDelay: "0.25s" }}
+            className="agave-rise 
               mt-6 max-w-[480px]
               text-[14px] font-light
               leading-[1.85] text-slate-300
@@ -246,15 +222,12 @@ export default function Hero() {
               lg:leading-[1.9]
             "
           >
-            Transformamos ideias em experiências digitais
-            extraordinárias. Sites, plataformas e soluções
-            desenvolvidas para destacar sua marca e impulsionar
-            seus resultados.
-          </motion.p>
+            {t.description}
+          </p>
 
-          <motion.div
-            {...entrance(0.4)}
-            className="
+          <div
+            style={{ animationDelay: "0.4s" }}
+            className="agave-rise 
               mt-8 flex flex-wrap items-center gap-4
               lg:mt-9
             "
@@ -287,7 +260,7 @@ export default function Hero() {
               style={{ color: "#050B14" }}
             >
               <span className="relative z-10">
-                Iniciar um projeto
+                {t.cta}
               </span>
 
               <ArrowUpRight
@@ -332,16 +305,16 @@ export default function Hero() {
                 hover:text-white
               "
             >
-              Conhecer projetos
+              {t.secondary}
             </motion.a>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Scroll */}
       <motion.a
         href="#sobre"
-        aria-label="Rolar para conhecer a Ágave Lab"
+        aria-label={t.scrollAria}
         className="
           absolute bottom-8 left-1/2 z-20
           hidden -translate-x-1/2
@@ -360,7 +333,7 @@ export default function Hero() {
           ease: "easeInOut",
         }}
       >
-        Explore
+        {t.scroll}
         <ArrowDown size={15} />
       </motion.a>
     </section>

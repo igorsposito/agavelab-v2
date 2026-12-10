@@ -18,40 +18,20 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { useI18n, whatsappLink } from "@/i18n/I18nProvider";
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const steps = [
-  {
-    number: "01",
-    title: "Entendemos sua ideia",
-    description:
-      "Conhecemos seu negócio, seus objetivos e o que realmente precisa ser resolvido.",
-    icon: Compass,
-  },
-  {
-    number: "02",
-    title: "Criamos a direção",
-    description:
-      "Definimos a estrutura, a experiência e a identidade visual do projeto.",
-    icon: Sparkles,
-  },
-  {
-    number: "03",
-    title: "Transformamos em realidade",
-    description:
-      "Desenvolvemos sua solução com atenção aos detalhes, desempenho e responsividade.",
-    icon: Code2,
-  },
-  {
-    number: "04",
-    title: "Colocamos no mundo",
-    description:
-      "Revisamos, validamos e preparamos tudo para o lançamento da sua experiência digital.",
-    icon: Rocket,
-  },
-];
+const stepIcons = [Compass, Sparkles, Code2, Rocket];
 
 export default function Process() {
+  const { dict } = useI18n();
+  const t = dict.process;
+  const steps = t.steps.map((step, index) => ({
+    ...step,
+    number: String(index + 1).padStart(2, "0"),
+    icon: stepIcons[index],
+  }));
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -144,16 +124,14 @@ export default function Process() {
           className="mb-16 max-w-[850px] lg:mb-24"
         >
           <h2 className="text-[clamp(2.5rem,5vw,5.3rem)] font-semibold leading-[1.08] tracking-[-0.075em]">
-            Da primeira conversa
+            {t.titleLine1}
             <span className="block text-[#00e5f0]">
-              à última linha de código.
+              {t.titleLine2}
             </span>
           </h2>
 
           <p className="mt-6 max-w-[590px] text-[14px] font-light leading-[1.9] text-slate-400 sm:text-[16px]">
-            Cada projeto nasce de uma ideia. Nosso trabalho é
-            transformar essa ideia em uma experiência digital
-            que faça sentido para o seu negócio.
+            {t.description}
           </p>
         </motion.div>
 
@@ -236,27 +214,21 @@ export default function Process() {
 
             <div>
               <h3 className="text-[17px] font-semibold tracking-[-0.035em]">
-                Seu projeto, do conceito à publicação.
+                {t.closingTitle}
               </h3>
               <p className="mt-2 max-w-[540px] text-[13px] leading-[1.8] text-slate-400">
-                Uma experiência de desenvolvimento com clareza,
-                atenção aos detalhes e soluções pensadas para você.
+                {t.closingDescription}
               </p>
             </div>
           </div>
 
           <a
-            href={
-              "https://wa.me/5577981315730?text=" +
-              encodeURIComponent(
-                "Olá! Vim pelo site da Ágave Lab e gostaria de conversar sobre o desenvolvimento de um projeto."
-              )
-            }
+            href={whatsappLink(dict.whatsapp.projectDevelopment)}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-3 self-start rounded-full bg-[#00e5f0] px-6 text-[13px] font-semibold !text-[#050b14] hover:!text-[#050b14] transition-all duration-300 hover:bg-[#65f5fa] hover:shadow-[0_0_30px_rgba(0,229,240,0.2)] sm:self-auto"
           >
-            Iniciar meu projeto
+            {t.cta}
             <ArrowUpRight
               size={17}
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
