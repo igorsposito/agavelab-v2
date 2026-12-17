@@ -152,7 +152,7 @@ export default function Hero() {
       >
         {/* Robô: fundo no mobile, coluna direita no desktop */}
         <div
-          style={{ animationDelay: "0.25s" }}
+          style={{ "--rise-delay": "0.25s" } as React.CSSProperties}
           className="agave-rise 
             absolute inset-x-0 top-[76px] z-0
             mx-auto flex h-[490px] w-full
@@ -190,7 +190,7 @@ export default function Hero() {
           "
         >
           <h1
-            style={{ animationDelay: "0.1s" }}
+            style={{ "--rise-delay": "0.1s" } as React.CSSProperties}
             className="agave-rise 
               text-[clamp(2.05rem,8.1vw,3rem)]
               font-semibold leading-[1.17]
@@ -212,7 +212,7 @@ export default function Hero() {
           </h1>
 
           <p
-            style={{ animationDelay: "0.25s" }}
+            style={{ "--rise-delay": "0.25s" } as React.CSSProperties}
             className="agave-rise 
               mt-6 max-w-[480px]
               text-[14px] font-light
@@ -226,7 +226,7 @@ export default function Hero() {
           </p>
 
           <div
-            style={{ animationDelay: "0.4s" }}
+            style={{ "--rise-delay": "0.4s" } as React.CSSProperties}
             className="agave-rise 
               mt-8 flex flex-wrap items-center gap-4
               lg:mt-9

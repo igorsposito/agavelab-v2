@@ -17,6 +17,7 @@ import { I18nProvider } from "@/i18n/I18nProvider";
 import JsonLd from "@/components/seo/JsonLd";
 import { organizationGraph } from "@/lib/seo";
 import Tracking from "@/components/seo/Tracking";
+import Preloader from "@/components/intro/Preloader";
 
 const lexend = Lexend({
   subsets: ["latin"],
@@ -148,6 +149,7 @@ export default async function RootLayout({
       className={`${lexend.variable} ${firaCode.variable}`}
     >
       <body>
+        <Preloader />
         <JsonLd data={organizationGraph()} />
 
         <I18nProvider locale={lang} dict={dict}>

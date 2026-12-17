@@ -40,13 +40,13 @@ export default function NotFoundView({ locale }: { locale: Locale }) {
           {t.title}
         </h1>
         <p
-          style={{ animationDelay: "0.12s" }}
+          style={{ "--rise-delay": "0.12s" } as React.CSSProperties}
           className="agave-rise mt-7 max-w-[600px] text-[16px] font-light leading-[1.9] text-slate-300 sm:text-[18px]"
         >
           {t.message}
         </p>
 
-        <div style={{ animationDelay: "0.22s" }} className="agave-rise mt-10 flex flex-col gap-4 sm:flex-row">
+        <div style={{ "--rise-delay": "0.22s" } as React.CSSProperties} className="agave-rise mt-10 flex flex-col gap-4 sm:flex-row">
           <a
             href={home}
             className="group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full bg-[#00e5f0] px-7 text-[14px] font-semibold !text-[#061321] shadow-[0_12px_45px_rgba(0,229,240,0.18)] transition-all duration-300 hover:bg-[#67f5fa]"
@@ -69,7 +69,7 @@ export default function NotFoundView({ locale }: { locale: Locale }) {
           </a>
         </div>
 
-        <nav style={{ animationDelay: "0.32s" }} className="agave-rise mt-16" aria-label={t.linksTitle}>
+        <nav style={{ "--rise-delay": "0.32s" } as React.CSSProperties} className="agave-rise mt-16" aria-label={t.linksTitle}>
           <h2 className="text-[13px] font-medium text-slate-400">{t.linksTitle}</h2>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {links.map((link) => (

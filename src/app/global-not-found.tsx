@@ -3,6 +3,7 @@ import { Lexend, Fira_Code } from "next/font/google";
 import "./globals.css";
 
 import GlobalNotFoundContent from "@/components/notfound/GlobalNotFoundContent";
+import Preloader from "@/components/intro/Preloader";
 
 const lexend = Lexend({
   subsets: ["latin"],
@@ -29,6 +30,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="pt-BR" className={`${lexend.variable} ${firaCode.variable}`}>
       <body className="bg-[#050b18] antialiased">
+        <Preloader />
         <GlobalNotFoundContent />
       </body>
     </html>

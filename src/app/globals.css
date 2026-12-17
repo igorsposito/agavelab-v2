@@ -1836,3 +1836,109 @@ button {
   .agave-reveal { opacity: 1; transform: none; transition: none; }
   .agave-card, .agave-card:hover { transition: none; transform: none; }
 }
+
+/* ============================================================
+   ÁGAVE LAB — TELA DE CARREGAMENTO (entrada e atualização)
+   Fundo quase preto puxado para o verde, com um toque de ciano;
+   logo com brilho de espelho passando e reflexo abaixo.
+   Só transform/opacity animados.
+   ============================================================ */
+:root { --intro: 1.3s; }
+
+/* A entrada do topo da página começa quando a tela de carregamento sai. */
+.agave-rise { animation-delay: calc(var(--intro) + var(--rise-delay, 0s)); }
+
+.agave-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(55% 45% at 88% 105%, rgba(0, 229, 240, 0.26), transparent 70%),
+    radial-gradient(40% 35% at 0% 0%, rgba(4, 48, 40, 0.45), transparent 70%),
+    linear-gradient(155deg, #010303 0%, #020a08 45%, #03130f 78%, #04201d 100%);
+  animation: agave-preloader-out 0.5s cubic-bezier(.4,0,.2,1) 1.3s forwards;
+}
+.agave-preloader-stage {
+  display: grid;
+  justify-items: center;
+  width: min(300px, 62vw);
+}
+.agave-preloader-logo {
+  position: relative;
+  width: 100%;
+  opacity: 0;
+  transform: scale(.94);
+  animation: agave-preloader-in .8s cubic-bezier(.22,1,.36,1) .1s forwards;
+}
+.agave-preloader-logo img,
+.agave-preloader-reflection img { display: block; width: 100%; height: auto; }
+/* Logo começa "fosca" e acende quando o reflexo passa, como metal polido. */
+.agave-preloader-logo img {
+  opacity: .55;
+  animation: agave-preloader-lit .5s ease-out 1s forwards;
+}
+
+/* Faixa de luz recortada no formato da logo (máscara), como reflexo de espelho. */
+.agave-preloader-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url("/logo-agave.png") center / contain no-repeat;
+  mask: url("/logo-agave.png") center / contain no-repeat;
+}
+.agave-preloader-shine > span {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 60%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.25) 28%, #fff 46%, #fff 52%, rgba(178,252,255,.55) 64%, transparent 100%);
+  transform: translateX(-120%) skewX(-18deg);
+  animation: agave-preloader-shine .95s cubic-bezier(.45,0,.2,1) .35s forwards;
+}
+
+/* Reflexo da logo "no chão", sumindo para baixo. */
+.agave-preloader-reflection {
+  width: 100%;
+  margin-top: 6px;
+  opacity: 0;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.55), transparent 60%);
+  mask-image: linear-gradient(to top, rgba(0,0,0,.55), transparent 60%);
+  animation: agave-preloader-reflection .8s ease-out .25s forwards;
+}
+
+.agave-preloader-line {
+  display: block;
+  width: 62%;
+  height: 1px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: rgba(0, 229, 240, .12);
+}
+.agave-preloader-line > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #00e5f0 40%, #b2fcff);
+  box-shadow: 0 0 12px rgba(0, 229, 240, .8);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: agave-preloader-line 1.1s cubic-bezier(.65,0,.35,1) .15s forwards;
+}
+
+@keyframes agave-preloader-in { to { opacity: 1; transform: none; } }
+@keyframes agave-preloader-reflection { to { opacity: .22; } }
+@keyframes agave-preloader-shine { to { transform: translateX(240%) skewX(-18deg); } }
+@keyframes agave-preloader-lit { to { opacity: 1; } }
+@keyframes agave-preloader-line { to { transform: scaleX(1); } }
+@keyframes agave-preloader-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --intro: 0s; }
+  .agave-preloader { animation-delay: .3s; }
+  .agave-preloader-logo, .agave-preloader-reflection { animation: none; opacity: 1; transform: none; }
+  .agave-preloader-reflection { opacity: .22; transform: scaleY(-1); }
+  .agave-preloader-shine > span, .agave-preloader-line > span { animation: none; }
+  .agave-preloader-logo img { animation: none; opacity: 1; }
+}

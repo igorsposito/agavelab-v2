@@ -223,26 +223,26 @@ export default function ContentPage({
             </div>
 
             <h1
-              style={{ animationDelay: "0.08s" }}
+              style={{ "--rise-delay": "0.08s" } as React.CSSProperties}
               className="agave-rise max-w-[900px] text-[clamp(2.25rem,5.6vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.07em]"
             >
               {h1}
             </h1>
 
             <p
-              style={{ animationDelay: "0.18s" }}
+              style={{ "--rise-delay": "0.18s" } as React.CSSProperties}
               className="agave-rise mt-7 max-w-[720px] text-[16px] font-light leading-[1.9] text-slate-300 sm:text-[18px]"
             >
               <RichText text={intro} />
             </p>
 
             {meta && (
-              <div style={{ animationDelay: "0.22s" }} className="agave-rise mt-5 text-[13px] text-slate-500">
+              <div style={{ "--rise-delay": "0.22s" } as React.CSSProperties} className="agave-rise mt-5 text-[13px] text-slate-500">
                 {meta}
               </div>
             )}
 
-            <div style={{ animationDelay: "0.28s" }} className="agave-rise mt-10">
+            <div style={{ "--rise-delay": "0.28s" } as React.CSSProperties} className="agave-rise mt-10">
               <a
                 href={whatsappUrl(whatsappMessage)}
                 target="_blank"
